@@ -322,10 +322,15 @@ export async function getCollectionProducts({
   cacheLife("days");
 
   if (!endpoint) {
-    console.log(
-      `Skipping getCollectionProducts for '${collection}' - Shopify not configured`
+    const { localProducts, carouselProducts, featuredProducts } = await import("lib/data/perfumes");
+    if (collection === "hidden-homepage-featured-items") return featuredProducts;
+    if (collection === "hidden-homepage-carousel") return carouselProducts;
+    // Match by brand name in collection handle
+    const brand = collection.replace(/-/g, " ");
+    const byBrand = localProducts.filter((p) =>
+      p.tags.some((t) => t.toLowerCase() === brand.toLowerCase())
     );
-    return [];
+    return byBrand.length ? byBrand : localProducts;
   }
 
   const res = await shopifyFetch<ShopifyCollectionProductsOperation>({
@@ -446,8 +451,8 @@ export async function getProduct(handle: string): Promise<Product | undefined> {
   cacheLife("days");
 
   if (!endpoint) {
-    console.log(`Skipping getProduct for '${handle}' - Shopify not configured`);
-    return undefined;
+    const { getLocalProduct } = await import("lib/data/perfumes");
+    return getLocalProduct(handle);
   }
 
   const res = await shopifyFetch<ShopifyProductOperation>({
@@ -489,6 +494,18 @@ export async function getProducts({
   "use cache";
   cacheTag(TAGS.products);
   cacheLife("days");
+
+  if (!endpoint) {
+    const { localProducts } = await import("lib/data/perfumes");
+    if (!query) return reverse ? [...localProducts].reverse() : localProducts;
+    const q = query.toLowerCase();
+    return localProducts.filter(
+      (p) =>
+        p.title.toLowerCase().includes(q) ||
+        p.tags.some((t) => t.toLowerCase().includes(q)) ||
+        p.description.toLowerCase().includes(q)
+    );
+  }
 
   const res = await shopifyFetch<ShopifyProductsOperation>({
     query: getProductsQuery,

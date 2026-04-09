@@ -13,9 +13,12 @@ const { SITE_NAME } = process.env;
 export const metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: SITE_NAME!,
-    template: `%s | ${SITE_NAME}`,
+    default: SITE_NAME ?? "ChifriScents",
+    template: `%s | ${SITE_NAME ?? "ChifriScents"}`,
   },
+  description:
+    "Colección exclusiva de perfumes de lujo: Armaf, Creed, Dior, Rasasi, Lataffa y Afnan. Encontrá tu fragancia ideal.",
+  keywords: ["perfumes", "fragancias", "lujo", "Armaf", "Creed", "Dior", "Rasasi", "Afnan", "Club de Nuit"],
   robots: {
     follow: true,
     index: true,
@@ -27,17 +30,28 @@ export default async function RootLayout({
 }: {
   children: ReactNode;
 }) {
-  // Don't await the fetch, pass the Promise to the context provider
   const cart = getCart();
 
   return (
-    <html lang="en" className={GeistSans.variable}>
-      <body className="bg-neutral-50 text-black selection:bg-teal-300 dark:bg-neutral-900 dark:text-white dark:selection:bg-pink-500 dark:selection:text-white">
+    <html lang="es" className={GeistSans.variable}>
+      <body className="min-h-screen overflow-x-hidden" style={{ background: "var(--bg)", color: "#f0f0f0" }}>
+        {/* Ambient orbs */}
+        <div className="orb orb-1" />
+        <div className="orb orb-2" />
         <CartProvider cartPromise={cart}>
           <Navbar />
-          <main>
+          <main className="relative z-10">
             {children}
-            <Toaster closeButton />
+            <Toaster
+              closeButton
+              toastOptions={{
+                style: {
+                  background: "#0b0f0b",
+                  border: "1px solid rgba(0,230,118,0.25)",
+                  color: "#f0f0f0",
+                },
+              }}
+            />
             <WelcomeToast />
           </main>
         </CartProvider>

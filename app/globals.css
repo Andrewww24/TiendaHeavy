@@ -4,18 +4,44 @@
 @plugin "@tailwindcss/typography";
 
 @layer base {
+  :root {
+    --green: #00e676;
+    --green-dim: #00c853;
+    --green-glow: rgba(0, 230, 118, 0.16);
+    --bg: #070707;
+    --bg2: #0b0f0b;
+    --card: rgba(255, 255, 255, 0.033);
+    --border: rgba(0, 230, 118, 0.13);
+    --border-hover: rgba(0, 230, 118, 0.55);
+  }
+
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
+    border-color: var(--border);
   }
-}
 
-@media (prefers-color-scheme: dark) {
   html {
     color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: #f0f0f0;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--green-dim);
+    border-radius: 3px;
   }
 }
 
@@ -28,5 +54,70 @@
 a,
 input,
 button {
-  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-50 dark:focus-visible:ring-neutral-600 dark:focus-visible:ring-offset-neutral-900;
+  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950;
+}
+
+/* Green glow text effect */
+.glow-text {
+  color: var(--green);
+  text-shadow: 0 0 30px rgba(0, 230, 118, 0.5);
+}
+
+/* Ambient orbs */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(130px);
+  pointer-events: none;
+  z-index: 0;
+}
+.orb-1 {
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(0, 230, 118, 0.07) 0%, transparent 70%);
+  top: -250px;
+  left: -200px;
+  animation: fOrb1 22s ease-in-out infinite;
+}
+.orb-2 {
+  width: 580px;
+  height: 580px;
+  background: radial-gradient(circle, rgba(0, 200, 95, 0.05) 0%, transparent 70%);
+  bottom: -150px;
+  right: -120px;
+  animation: fOrb2 28s ease-in-out infinite;
+}
+
+@keyframes fOrb1 {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(90px, 70px); }
+  66% { transform: translate(-50px, 90px); }
+}
+@keyframes fOrb2 {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(-70px, -90px); }
+  66% { transform: translate(50px, -50px); }
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* Carousel */
+@keyframes carousel {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-carousel {
+  animation: carousel 40s linear infinite;
+  display: flex;
+  width: max-content;
+}
+.animate-carousel:hover {
+  animation-play-state: paused;
 }

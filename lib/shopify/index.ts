@@ -298,6 +298,26 @@ export async function getCollection(
   cacheTag(TAGS.collections);
   cacheLife("days");
 
+  if (!endpoint) {
+    const knownCollections: Record<string, string> = {
+      armaf: "Armaf",
+      rasasi: "Rasasi",
+      afnan: "Afnan",
+      creed: "Creed",
+      dior: "Dior",
+      lataffa: "Lataffa",
+    };
+    const title = knownCollections[handle.toLowerCase()] ?? handle;
+    return {
+      handle,
+      title,
+      description: `Colección ${title}`,
+      seo: { title, description: `Perfumes ${title}` },
+      updatedAt: new Date().toISOString(),
+      path: `/search/${handle}`,
+    };
+  }
+
   const res = await shopifyFetch<ShopifyCollectionOperation>({
     query: getCollectionQuery,
     variables: {
